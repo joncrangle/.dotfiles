@@ -4,86 +4,48 @@ local settings = require 'settings'
 -- Execute the event provider binary which provides the event "system_stats" for
 -- the cpu, ram, and disk data, which is fired every 5 seconds.
 sbar.exec(
-	'killall stats_provider >/dev/null; $CONFIG_DIR/sketchybar-system-stats/target/release/stats_provider --cpu usage --disk usage --memory usage')
+	'killall stats_provider >/dev/null; $CONFIG_DIR/sketchybar-system-stats/target/release/stats_provider --cpu usage temperature --disk usage --memory usage')
 
--- Disk
-local disk = sbar.add('item', 'disk', {
-	position = 'right',
-	icon = {
-		string = '',
-		font = { family = settings.font.numbers, style = settings.font.style_map['Bold'], size = 14.0 },
-		color = colors.stats,
-		padding_right = 0
-	},
-	label = {
-		font = { family = settings.font.text, style = settings.font.style_map['Bold'], size = 14.0 },
-		color = colors.stats,
-	},
-	padding_left = 3,
-	padding_right = 10,
-})
+local items = {
+	{ name = 'disk_usage', icon = '󰋊', env = 'DISK_USAGE' },
+	{ name = 'memory_usage', icon = '', env = 'MEMORY_USAGE' },
+	{ name = 'cpu_usage', icon = '󰻠', env = 'CPU_USAGE' },
+	{ name = 'cpu_temp', icon = '', env = 'CPU_TEMP' },
+}
 
-disk:subscribe('system_stats', function(env)
-	disk:set { label = env.DISK_USAGE }
-end)
-disk:subscribe('mouse.clicked', function()
-	sbar.exec('open -a "/System/Applications/Utilities/Activity Monitor.app"')
-end)
+local item_names = {}
 
--- Memory
-local memory = sbar.add('item', 'memory', {
-	position = 'right',
-	icon = {
-		string = '',
-		font = { family = settings.font.numbers, style = settings.font.style_map['Bold'], size = 14.0 },
-		color = colors.stats,
-		padding_right = 0
-	},
-	label = {
-		font = { family = settings.font.text, style = settings.font.style_map['Bold'], size = 14.0 },
-		color = colors.stats,
-	},
-	padding_left = 3,
-	padding_right = 3,
-})
+for _, item in ipairs(items) do
+	local item_name = item.name
+	local item_env = item.env
 
-memory:subscribe('system_stats', function(env)
-	memory:set { label = env.MEMORY_USAGE }
-end)
-memory:subscribe('mouse.clicked', function()
-	sbar.exec('open -a "/System/Applications/Utilities/Activity Monitor.app"')
-end)
+	local created_item = sbar.add('item', item_name, {
+		position = 'right',
+		icon = {
+			string = item.icon,
+			font = { family = settings.font.numbers, style = settings.font.style_map['Bold'], size = 14.0 },
+			color = colors.stats,
+			padding_right = 0
+		},
+		label = {
+			font = { family = settings.font.text, style = settings.font.style_map['Bold'], size = 14.0 },
+			color = colors.stats,
+		},
+		padding_left = 3,
+		padding_right = 3,
+	})
 
--- CPU
-local cpu = sbar.add('item', 'cpu', {
-	position = 'right',
-	icon = {
-		string = '󰍛',
-		font = { family = settings.font.numbers, style = settings.font.style_map['Bold'], size = 14.0 },
-		color = colors.stats,
-		padding_right = 0
-	},
-	label = {
-		font = { family = settings.font.text, style = settings.font.style_map['Bold'], size = 14.0 },
-		color = colors.stats,
-	},
-	padding_left = 10,
-	padding_right = 3,
-})
+	created_item:subscribe('system_stats', function(env)
+		created_item:set { label = env[item_env] }
+	end)
+	created_item:subscribe('mouse.clicked', function()
+		sbar.exec('open -a "/System/Applications/Utilities/Activity Monitor.app"')
+	end)
 
-cpu:subscribe('system_stats', function(env)
-	cpu:set { label = env.CPU_USAGE }
-end)
-cpu:subscribe('mouse.clicked', function()
-	sbar.exec('open -a "/System/Applications/Utilities/Activity Monitor.app"')
-end)
+	table.insert(item_names, item_name)
+end
 
--- Container
-local stats = sbar.add('bracket', 'stats', {
-	cpu.name,
-	memory.name,
-	disk.name,
-}, {
+local stats = sbar.add('bracket', 'stats', item_names, {
 	background = { color = colors.inactive_bg, border_color = colors.stats, height = 24, corner_radius = 10 },
 })
 
