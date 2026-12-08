@@ -7,11 +7,10 @@ disable = [
 {{- if eq .chezmoi.os "windows" -}}
     "rustup","yazi",
 {{- end -}}
-    "containers","mas","vim","chocolatey","winget","microsoft_store","pi"]
+    "containers","mas","vim","chocolatey","winget","microsoft_store","pi","self_update"]
 set_title = false
 cleanup = true
-skip_notify = true
-no_self_update = true
+notify_end = "never"
 
 
 [brew]
