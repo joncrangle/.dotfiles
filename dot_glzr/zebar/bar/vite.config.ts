@@ -1,8 +1,8 @@
 import { defineConfig } from "vite";
-import solidPlugin from "vite-plugin-solid";
+import solid from "@solidjs/vite-plugin";
 
 export default defineConfig({
-	plugins: [solidPlugin()],
-	build: { target: "esnext" },
-	base: "./",
+  plugins: [solid()],
+  build: { target: "esnext" },
+  base: "./",
 });
