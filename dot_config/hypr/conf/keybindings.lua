@@ -71,7 +71,7 @@ bind(combo(mainMod, SHIFT), 'R', 'hyprctl reload') -- Reload hyprland config
 bind('', 'Print', 'grimblast copysave screen') -- Screenshot
 bind(SHIFT, 'Print', 'grimblast copysave area') -- Screenshot an area
 bind(mainMod, 'Print', 'grimblast copysave window') -- Screenshot a window
-bind(combo(mainMod, CTRL), 'L', 'noctalia msg panel-toggle session') -- Lock screen
+bind(combo(mainMod, CTRL), 'L', 'noctalia msg session lock') -- Lock screen
 bind(combo(mainMod, SHIFT), 'N', 'noctalia msg panel-toggle control-center notifications') -- Open notification history
 bind('CTRL', 'SPACE', hl.dsp.global 'anomaly.hex:dictation-ALT-space') -- Dictate
 bind('', 'F10', hl.dsp.global 'anomaly.hex:paste-last-CTRL-SHIFT-v') -- Paste
@@ -98,3 +98,9 @@ bind('', 'XF86AudioNext', 'playerctl next') -- Audio next
 bind('', 'XF86AudioPrev', 'playerctl previous') -- Audio previous
 bind('', 'XF86AudioMicMute', 'pactl set-source-mute @DEFAULT_SOURCE@ toggle') -- Toggle microphone
 bind('', 'XF86Calculator', 'qalculate-gtk') -- Open calculator
+
+-- Laptop lid close: lock, then turn off displays
+hl.bind('switch:on:Lid Switch', hl.dsp.exec_cmd 'noctalia msg session lock && noctalia msg dpms-off', { locked = true })
+
+-- Laptop lid open: restore displays
+hl.bind('switch:off:Lid Switch', hl.dsp.exec_cmd 'noctalia msg dpms-on', { locked = true })

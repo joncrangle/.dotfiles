@@ -575,6 +575,27 @@ fi
 
 log_info "Configuring system services..."
 
+# systemd-logind: Ignore laptop lid close
+log_info "Configuring laptop lid behaviour..."
+
+logind_config="/etc/systemd/logind.conf.d/lid.conf"
+
+if [ "$DRY_RUN" = true ]; then
+	echo "[DRY-RUN] Would configure $logind_config"
+else
+	sudo mkdir -p /etc/systemd/logind.conf.d
+
+	sudo tee "$logind_config" >/dev/null <<'EOF'
+[Login]
+HandleLidSwitch=ignore
+HandleLidSwitchExternalPower=ignore
+HandleLidSwitchDocked=ignore
+EOF
+
+	sudo chmod 0644 "$logind_config"
+	log_success "Laptop lid close configured to ignore suspend."
+fi
+
 # greetd autologin
 if _isInstalled "greetd"; then
 	log_info "Configuring greetd..."
