@@ -70,10 +70,10 @@ local function has_border(win)
   local border = cfg.border
 
   if border == nil then
-    border = vim.o.winborder
+    border = vim.api.nvim_get_option_value('winborder', {})
   end
 
-  if border == nil or border == '' or border == 'none' then
+  if border == nil or border == 'none' then
     return false
   end
 

@@ -21,8 +21,8 @@ return {
             if vim.api.nvim_win_is_valid(win) and vim.api.nvim_win_get_config(win).relative ~= '' then
               vim.wo[win].scrolloff = 0
               vim.wo[win].sidescrolloff = 0
-              vim.keymap.set('n', '<Esc>', '<cmd>close<CR>', { buffer = args.buf, silent = true, nowait = true })
-              vim.keymap.set('n', 'q', '<cmd>close<CR>', { buffer = args.buf, silent = true, nowait = true })
+              vim.keymap.set('n', '<Esc>', '<cmd>close<CR>', { buf = args.buf, silent = true, nowait = true })
+              vim.keymap.set('n', 'q', '<cmd>close<CR>', { buf = args.buf, silent = true, nowait = true })
             end
           end
         end,
@@ -33,7 +33,7 @@ return {
         callback = function(event)
           local map = function(keys, func, desc, mode)
             mode = mode or 'n'
-            vim.keymap.set(mode, keys, func, { buffer = event.buf, desc = 'LSP: ' .. desc })
+            vim.keymap.set(mode, keys, func, { buf = event.buf, desc = 'LSP: ' .. desc })
           end
 
           map('K', vim.lsp.buf.hover, 'Hover Documentation')
@@ -72,13 +72,13 @@ return {
           if client and client:supports_method(vim.lsp.protocol.Methods.textDocument_documentHighlight, event.buf) then
             local highlight_augroup = vim.api.nvim_create_augroup('lsp-highlight', { clear = false })
             vim.api.nvim_create_autocmd({ 'CursorHold', 'CursorHoldI' }, {
-              buffer = event.buf,
+              buf = event.buf,
               group = highlight_augroup,
               callback = vim.lsp.buf.document_highlight,
             })
 
             vim.api.nvim_create_autocmd({ 'CursorMoved', 'CursorMovedI' }, {
-              buffer = event.buf,
+              buf = event.buf,
               group = highlight_augroup,
               callback = vim.lsp.buf.clear_references,
             })
@@ -87,7 +87,7 @@ return {
               group = vim.api.nvim_create_augroup('lsp-detach', { clear = true }),
               callback = function(event2)
                 vim.lsp.buf.clear_references()
-                vim.api.nvim_clear_autocmds { group = 'lsp-highlight', buffer = event2.buf }
+                vim.api.nvim_clear_autocmds { group = 'lsp-highlight', buf = event2.buf }
               end,
             })
           end
@@ -414,7 +414,7 @@ return {
         on_attach = function(_, bufnr)
           vim.keymap.set('n', '<leader>dr', function()
             vim.cmd.RustLsp 'debuggables'
-          end, { desc = 'Rust Debuggables', buffer = bufnr })
+          end, { desc = 'Rust Debuggables', buf = bufnr })
         end,
         default_settings = {
           -- rust-analyzer language server configuration

@@ -36,8 +36,8 @@ local function toggle_messages()
   vim.api.nvim_buf_set_lines(buf, 0, -1, false, lines)
   vim.bo[buf].modifiable = false
 
-  vim.keymap.set('n', 'q', '<cmd>close<CR>', { buffer = buf, silent = true })
-  vim.keymap.set('n', '<Esc>', '<cmd>close<CR>', { buffer = buf, silent = true })
+  vim.keymap.set('n', 'q', '<cmd>close<CR>', { buf = buf, silent = true })
+  vim.keymap.set('n', '<Esc>', '<cmd>close<CR>', { buf = buf, silent = true })
   vim.cmd 'normal! G'
 end
 
