@@ -73,7 +73,14 @@ return {
       { '<C-h>', function() require('smart-splits').move_cursor_left() end,   desc = 'Move to left split' },
       { '<C-j>', function() require('smart-splits').move_cursor_down() end,   desc = 'Move to below split' },
       { '<C-k>', function() require('smart-splits').move_cursor_up() end,     desc = 'Move to above split' },
-      { '<C-l>', function() require('smart-splits').move_cursor_right() end,  desc = 'Move to right split' },
+      { '<C-l>', function()
+        local ns = vim.api.nvim_create_namespace 'nvim.multicursor'
+        if #vim.api.nvim_buf_get_extmarks(0, ns, 0, -1, { limit = 1 }) > 0 then
+          vim.api.nvim_buf_clear_namespace(0, ns, 0, -1)
+        else
+          require('smart-splits').move_cursor_right()
+        end
+      end, desc = 'Clear multicursors / move to right split' },
     },
   },
   {
