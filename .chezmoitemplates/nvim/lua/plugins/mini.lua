@@ -154,6 +154,42 @@ return {
         return reg ~= '' and '%#WarningMsg#Recording @' .. reg .. '%*' or ''
       end
 
+      local multicursor_ns = vim.api.nvim_create_namespace 'nvim.multicursor'
+      local last_multicursor_count = 0
+
+      local function multicursor_count()
+        local marks = vim.api.nvim_buf_get_extmarks(0, multicursor_ns, 0, -1)
+        if #marks == 0 then
+          return 0
+        end
+        local cur = vim.api.nvim_win_get_cursor(0)
+        for _, m in ipairs(marks) do
+          if m[2] == cur[1] - 1 and m[3] == cur[2] then
+            return #marks
+          end
+        end
+        return #marks + 1
+      end
+
+      local function section_multicursor()
+        local count = multicursor_count()
+        last_multicursor_count = count
+        if count == 0 then
+          return ''
+        end
+        return '%#StatuslineMulticursor#󰗧 ' .. count .. '×%*'
+      end
+
+      vim.api.nvim_create_autocmd('CmdAtom', {
+        callback = function()
+          local count = multicursor_count()
+          if count ~= last_multicursor_count then
+            last_multicursor_count = count
+            vim.cmd.redrawstatus()
+          end
+        end,
+      })
+
       local function section_filepath()
         local filepath = vim.fn.expand '%:.' --[[@as string]]
         if filepath == '' then
@@ -302,6 +338,7 @@ return {
           '%<', -- Mark general truncate point
           { hl = 'MiniStatuslineFilename', strings = { section_filepath() } },
           '%=', -- End left alignment
+          { hl = 'MiniStatuslineInactive', strings = { section_multicursor() } },
           { hl = 'PmenuSbar', strings = { diff } },
           { hl = 'MiniStatuslineFilename', strings = { section_dap(), section_lsp() } },
           { hl = 'MiniStatuslineInactive', strings = { '%3p%%' } },
@@ -344,6 +381,7 @@ return {
           StatuslineDiagWarn = { fg = 'DiagnosticWarn', bg = 'MiniStatuslineFilename' },
           StatuslineDiagInfo = { fg = 'DiagnosticInfo', bg = 'MiniStatuslineFilename' },
           StatuslineDiagHint = { fg = 'DiagnosticHint', bg = 'MiniStatuslineFilename' },
+          StatuslineMulticursor = { fg = 'WarningMsg', bg = 'MiniStatuslineInactive' },
           -- Diff (PmenuSbar BG)
           StatuslineDiffAdd = { fg = 'MiniDiffSignAdd', bg = 'PmenuSbar' },
           StatuslineDiffChange = { fg = 'MiniDiffSignChange', bg = 'PmenuSbar' },
