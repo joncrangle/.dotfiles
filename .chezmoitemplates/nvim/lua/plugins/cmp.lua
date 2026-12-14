@@ -8,6 +8,20 @@ return {
       'rafamadriz/friendly-snippets',
       'moyiz/blink-emoji.nvim',
     },
+    -- HACK: blink-emoji still requires blink.cmp v1's `blink.cmp.lib.async`
+    -- (`async.task.empty()`/`on_completion`), which v2 replaced with
+    -- `blink.lib.task` (`resolve`/`on_resolve`). Alias the old names onto
+    -- the new module until blink-emoji migrates upstream, then drop this.
+    init = function()
+      package.loaded['blink.cmp.lib.async'] = (function()
+        local task = require 'blink.lib.task'
+        task.empty = task.resolve
+        task.on_completion = task.on_resolve
+        task.on_failure = task.on_reject
+        task.task = task
+        return task
+      end)()
+    end,
     build = function()
       ---@diagnostic disable-next-line: undefined-field
       require('blink.cmp').build():pwait()
