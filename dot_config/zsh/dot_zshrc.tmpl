@@ -51,10 +51,13 @@ if [[ "$SSH_AUTH_SOCK" == "$HOME/.ssh/agent.sock" ]]; then
     ssh-agent -a "$SSH_AUTH_SOCK" >/dev/null
   fi
 
-  # Load stored identities if the agent is empty.
+{{- if eq .chezmoi.os "darwin" }}
+
+  # Load stored identities from the macOS keychain if the agent is empty.
   if ! ssh-add -l >/dev/null 2>&1; then
     /usr/bin/ssh-add --apple-load-keychain -q
   fi
+{{- end }}
 
   unset agent_status
 fi
