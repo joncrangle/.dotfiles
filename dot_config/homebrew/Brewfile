@@ -4,15 +4,12 @@
 #  | ' \/ _ \ '  \/ -_) '_ \ '_/ -_) V  V /
 #  |_||_\___/_|_|_\___|_.__/_| \___|\_/\_/
 
-tap "anomalyco/tap"
 tap "felixkratz/formulae", trusted: {
   formulae: ["borders", "sketchybar", "svim"]
 }
 tap "homebrew-ffmpeg/ffmpeg", trusted: {
   formula: "ffmpeg"
 }
-tap "homebrew/bundle"
-tap "homebrew/services"
 tap "jundot/omlx", "https://github.com/jundot/omlx", trusted: {
   formula: "omlx"
 }
@@ -79,7 +76,7 @@ cask "font-source-sans-3"
 cask "font-symbols-only-nerd-font"
 cask "git-credential-manager"
 cask "helium-browser"
-cask "hex", trusted: true
+cask "anomaly-hex",
 cask "iina"
 cask "linearmouse"
 cask "localsend"
