@@ -393,6 +393,37 @@ else
   log_success "SbarLua installed."
 fi
 
+# Bar utilities that live in their own repos: the stats provider and the
+# command palette. Clone (or update) them next to the config, then build
+# everything through the sketchybar justfile (stats, palette, trash monitor).
+SBAR_CONFIG="$HOME/.config/sketchybar"
+SBAR_UTILS=(sketchybar-system-stats sketchy-cp)
+
+if [[ "$DRY_RUN" == true ]]; then
+  for util in "${SBAR_UTILS[@]}"; do
+    echo "[DRY-RUN] Would clone or update $SBAR_CONFIG/$util"
+  done
+  echo "[DRY-RUN] Would run 'just build' in $SBAR_CONFIG"
+else
+  for util in "${SBAR_UTILS[@]}"; do
+    if [[ -d "$SBAR_CONFIG/$util/.git" ]]; then
+      log_info "Updating $util..."
+      git -C "$SBAR_CONFIG/$util" pull --ff-only ||
+        log_warning "Could not fast-forward $util. Building what is checked out."
+    else
+      log_info "Cloning $util..."
+      git clone "git@github.com:joncrangle/$util.git" "$SBAR_CONFIG/$util"
+    fi
+  done
+
+  log_info "Building bar utilities..."
+  "$MISE_BIN" exec -- just --justfile "$SBAR_CONFIG/justfile" \
+    --working-directory "$SBAR_CONFIG" build
+
+  log_success "Bar utilities built."
+  log_info "Grant SketchyBar Accessibility access (System Settings > Privacy & Security) so the command palette can read and click menus."
+fi
+
 # --- ZEN BROWSER STYLES ---
 
 section "Zen Browser"

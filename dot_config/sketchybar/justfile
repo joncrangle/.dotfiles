@@ -1,12 +1,9 @@
 default:
     @just --list
 
-build-menus:
-    clang -std=c17 -Wall -Wextra -Wpedantic -O2 \
-        -framework ApplicationServices \
-        -framework Carbon \
-        menus/menus.c -o menus/menus
-    codesign -s - menus/menus
+# Build everything the bar runs, in parallel.
+[parallel]
+build: build-trash build-stats build-cp
 
 build-trash:
     clang -std=c17 -Wall -Wextra -Wpedantic -O2 \
@@ -16,14 +13,26 @@ build-trash:
         -o trash/trash_monitor
 
 build-stats:
-    cargo build --manifest-path "$HOME"/.config/sketchybar/sketchybar-system-stats/Cargo.toml --release
+    cargo build --manifest-path sketchybar-system-stats/Cargo.toml --release
+
+# Command palette: release build → sketchy-cp/bin/sketchy-cp, signed ad hoc.
+build-cp:
+    just --justfile sketchy-cp/justfile --working-directory sketchy-cp install
+
+# Pull the latest stats and palette sources, then rebuild.
+update:
+    git -C sketchybar-system-stats pull --ff-only
+    git -C sketchy-cp pull --ff-only
+    just build
+
+# Restart the palette daemon so a rebuilt binary takes over. The reload relaunches it from
+# apple.lua, so it keeps sketchybar's Accessibility access.
+restart-cp:
+    -sketchy-cp/bin/sketchy-cp quit
+    sketchybar --reload
 
 clean:
-    rm -f menus/menus
     rm -f trash/trash_monitor
-
-build:
-    just build-menus &
-    just build-trash &
-    just build-stats &
-    wait
+    cargo clean --manifest-path sketchybar-system-stats/Cargo.toml
+    cargo clean --manifest-path sketchy-cp/Cargo.toml
+    rm -rf sketchy-cp/bin

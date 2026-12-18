@@ -1,7 +1,7 @@
 local colors = require 'colors'
 local settings = require 'settings'
 
-sbar.exec '$CONFIG_DIR/menus/menus -d &'
+sbar.exec '$CONFIG_DIR/sketchy-cp/bin/sketchy-cp daemon &'
 
 local apple_logo = sbar.add('item', 'apple_logo', {
   icon = {
@@ -13,7 +13,7 @@ local apple_logo = sbar.add('item', 'apple_logo', {
     font = { family = settings.font.text, style = settings.font.style_map['Bold'], size = 14.0 },
     color = colors.peach,
   },
-  click_script = '$CONFIG_DIR/menus/menus -s 0',
+  click_script = '$CONFIG_DIR/sketchy-cp/bin/sketchy-cp toggle',
 })
 
 apple_logo:subscribe('svim_update', function(env)
