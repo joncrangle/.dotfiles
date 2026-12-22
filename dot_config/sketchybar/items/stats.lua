@@ -3,10 +3,12 @@ local settings = require 'settings'
 
 -- Execute the event provider binary which provides the event "system_stats" for
 -- the cpu, ram, and disk data, which is fired every 5 seconds.
+sbar.add('event', 'system_stats')
 sbar.exec [[
+  killall stats_provider 2>/dev/null
   $CONFIG_DIR/sketchybar-system-stats/target/release/stats_provider \
     --cpu usage temperature \
-    --disk usage \
+    --disk usage --disk-mount / \
     --memory ram_usage &
 ]]
 
@@ -40,7 +42,7 @@ for _, item in ipairs(items) do
   })
 
   created_item:subscribe('system_stats', function(env)
-    created_item:set { label = env[item_env] }
+    created_item:set { label = env[item_env] or 'not sent' }
   end)
   created_item:subscribe('mouse.clicked', function()
     sbar.exec 'open -a "/System/Applications/Utilities/Activity Monitor.app"'
