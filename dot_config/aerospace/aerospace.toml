@@ -194,3 +194,7 @@ run = 'layout floating'
 [[on-window-detected]]
 if.app-id = 'com.sw33tlie.macshot.macshot'
 run = 'layout floating'
+
+[[on-window-detected]]
+if.app-id = 'com.sarensx.MacPacker'
+run = 'layout floating'
