@@ -1,20 +1,20 @@
 {
-	"name": "solidjs-ts",
-	"version": "0.0.0",
-	"description": "",
-	"type": "module",
-	"scripts": {
-		"build": "vite build",
-		"dev": "vite build --watch"
-	},
-	"dependencies": {
-		"@solidjs/web": "^2.0.5",
-		"solid-js": "^2.0.5",
-		"zebar": "^3.3.1"
-	},
-	"devDependencies": {
-		"@solidjs/vite-plugin": "^3.0.1",
-		"typescript": "7.0.2",
-		"vite": "8.3.5"
-	}
+  "name": "solidjs-ts",
+  "version": "0.0.0",
+  "description": "",
+  "type": "module",
+  "scripts": {
+    "build": "vite build",
+    "dev": "vite build --watch"
+  },
+  "dependencies": {
+    "@solidjs/web": "^2.0.6",
+    "solid-js": "^2.0.6",
+    "zebar": "^3.3.1"
+  },
+  "devDependencies": {
+    "@solidjs/vite-plugin": "^3.0.1",
+    "typescript": "7.1.2",
+    "vite": "8.4.5"
+  }
 }
