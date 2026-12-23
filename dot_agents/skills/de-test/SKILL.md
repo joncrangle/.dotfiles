@@ -15,10 +15,4 @@ Execute these cleanup steps across all directories:
 4. **Consolidate Micro-tests:** Group scattered, fine-grained unit tests into unified, behavior-driven integration tests focused on critical business outcomes.
 5. **Prune Edge-Case Overlap:** Eliminate redundant edge-case variations if a broader, parameterized test or a single robust sad-path test already covers the logic branch.
 
-Do not execute any deletions yet. Provide a comprehensive audit report listing:
-
-- **Files to be completely deleted** (with a 1-sentence reason for each)
-- **Files to be consolidated/merged** (showing what goes where)
-- **Estimated reduction** in total test count and file count
-
-Wait for my explicit approval before modifying the codebase.
+Delete items marked for deletion. Finish by providing an audit report of what you did.
