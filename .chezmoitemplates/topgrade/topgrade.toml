@@ -7,7 +7,7 @@ disable = [
 {{- if eq .chezmoi.os "windows" -}}
     "rustup","yazi",
 {{- end -}}
-    "containers","mas","vim","chocolatey","winget","microsoft_store","pi","self_update"]
+    "containers","mas","vim","chocolatey","winget","microsoft_store","pi","self_update","skills","github_cli_skills","github_cli_extensions"]
 set_title = false
 cleanup = true
 notify_end = "never"
